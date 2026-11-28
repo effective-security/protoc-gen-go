@@ -145,6 +145,7 @@ import (
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/emptypb"
 	"github.com/effective-security/porto/restserver"
+	"github.com/effective-security/porto/restserver/telemetry"
 	"github.com/effective-security/porto/xhttp/correlation"
 	"github.com/effective-security/porto/xhttp/httperror"
 	"github.com/effective-security/porto/xhttp/marshal"
@@ -170,6 +171,9 @@ func Get{{.Service.GoName}}HTTPHandler(s {{.PbPackage}}.{{.Service.GoName}}Serve
 			// UnmarshalRequest already writes error response
 			return
 		}
+		// UnmarshalRequest accepts only declared methods, so the route label
+		// of the request metrics stays bounded by the API.
+		telemetry.SetRoute(r.Context(), action)
 
 		if withAccessCheck != nil {
 			err = withAccessCheck(ctx, req, action)
