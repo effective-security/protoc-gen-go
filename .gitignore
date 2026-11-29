@@ -11,6 +11,7 @@ bin/
 change_log.txt
 test_log.txt
 build_log.txt
+INTENT.md
 
 *.pb.go
 *.pb.json.go

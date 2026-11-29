@@ -68,10 +68,14 @@ COVPATH=.coverage
 GOFILES_NOVENDOR = $(shell find . -type f -name '*.go' -not -path "./vendor/*" -not -path "./.tools/*" -not -path "./.gopath/*")
 GOPACKAGES = $(shell go list ./...)
 
+# gofmt from the Go toolchain selected by go.mod (GOTOOLCHAIN may switch the `go` command
+# to a newer toolchain than the one on PATH, but it does not switch `gofmt`)
+GOFMT := $(shell go env GOROOT)/bin/gofmt
+
 export PROJ_DIR=$(PROJ_ROOT)
 export PROJ_BIN=$(PROJ_ROOT)/bin
 export GOBIN=$(PROJ_ROOT)/bin
-export PATH := ${PATH}:${PROJ_BIN}
+export PATH := ${PROJ_BIN}:${PATH}
 
 # List of all .go files in the project, exluding vendor and tools
 PROJ_GOFILES = $(shell find . -type f -name '*.go' -not -path "./vendor/*" -not -path "./.gopath/*" -not -path "./.tools/*")
@@ -186,16 +190,16 @@ bench:
 
 generate:
 	go generate ./...
-	gofmt -s -l -w -r 'interface{} -> any' .
+	${GOFMT} -s -l -w -r 'interface{} -> any' .
 
 fmt:
 	echo "Running Fmt"
-	gofmt -s -l -w -r 'interface{} -> any' .
+	${GOFMT} -s -l -w -r 'interface{} -> any' .
 
 fmt-check:
 	echo "Running Fmt check"
-	gofmt -d -l -r 'interface{} -> any' .
-	@test -z "$(shell gofmt -l -r 'interface{} -> any' . | tee /dev/stderr)"
+	${GOFMT} -d -l -r 'interface{} -> any' .
+	@test -z "$(shell ${GOFMT} -l -r 'interface{} -> any' . | tee /dev/stderr)"
 
 vet:
 	echo "Running vet"
