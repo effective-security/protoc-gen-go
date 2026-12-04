@@ -5,8 +5,8 @@ go 1.27.4
 require (
 	github.com/Masterminds/sprig/v3 v3.3.0
 	github.com/cockroachdb/errors v1.14.0
-	github.com/effective-security/metrics v0.10.161
-	github.com/effective-security/porto v1.1.460
+	github.com/effective-security/metrics v0.10.162
+	github.com/effective-security/porto v1.1.461
 	github.com/effective-security/x v1.0.112
 	github.com/effective-security/xlog v1.0.71
 	github.com/olekukonko/tablewriter v1.1.5

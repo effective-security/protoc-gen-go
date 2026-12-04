@@ -80,6 +80,12 @@ jobs:
         with:
           go-version-file: go.mod
 
+      # Before any code is generated: the release train runs `go get -u -t ./...` and dependabot
+      # runs `go mod tidy` on a clean checkout, so every package that committed code imports must
+      # exist in it (see e2e/deps.go and e2e/httppb/doc.go), and go.mod must already be tidy.
+      - name: Clean checkout resolves
+        run: go mod tidy -diff
+
       - name: Prepare
         run: make vars tools
 
