@@ -16,8 +16,10 @@ import (
 )
 
 // The handler records the method a request reached as the route of the
-// request metrics, once the method is known to be declared and before the
-// access check, so denials are labelled by method too.
+// request metrics, or telemetry.UnknownRoute for an undeclared one, before
+// it decodes the body and checks access, so malformed requests and denials
+// are labelled by method too and the router's "/pkg.Service/:action"
+// template is never recorded.
 func TestHTTPHandlerRecordsMethodAsRoute(t *testing.T) {
 	fd := protodesc.ToFileDescriptorProto(grpc_health_v1.File_grpc_health_v1_health_proto)
 	plugin, err := protogen.Options{}.New(&pluginpb.CodeGeneratorRequest{
@@ -33,12 +35,16 @@ func TestHTTPHandlerRecordsMethodAsRoute(t *testing.T) {
 	code := buf.String()
 
 	assert.Contains(t, code, `"github.com/effective-security/porto/restserver/telemetry"`)
+	assert.Contains(t, code, "route := telemetry.UnknownRoute")
+	declared := strings.Index(code, "if pb.GetMethodInfo(action) != nil {")
 	unmarshal := strings.Index(code, "pb.UnmarshalRequest(w, r)")
-	setRoute := strings.Index(code, "telemetry.SetRoute(r.Context(), action)")
+	setRoute := strings.Index(code, "telemetry.SetRoute(r.Context(), route)")
 	accessCheck := strings.Index(code, "withAccessCheck(ctx, req, action)")
+	require.NotEqual(t, -1, declared)
 	require.NotEqual(t, -1, unmarshal)
 	require.NotEqual(t, -1, setRoute)
 	require.NotEqual(t, -1, accessCheck)
-	assert.Less(t, unmarshal, setRoute)
+	assert.Less(t, declared, setRoute)
+	assert.Less(t, setRoute, unmarshal)
 	assert.Less(t, setRoute, accessCheck)
 }
