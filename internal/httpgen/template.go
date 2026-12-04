@@ -163,6 +163,17 @@ func Get{{.Service.GoName}}HTTPHandler(s {{.PbPackage}}.{{.Service.GoName}}Serve
 		action := r.URL.Path
 		ctx := correlation.WithMetaFromRequest(r)
 
+		// The router labels the request metrics with the registered path,
+		// "/pkg.Service/:action". Replace it before any rejection with the
+		// method when it is declared, or with telemetry.UnknownRoute, so
+		// the label is the method a request reached and stays bounded by
+		// the API.
+		route := telemetry.UnknownRoute
+		if {{.PbPackage}}.GetMethodInfo(action) != nil {
+			route = action
+		}
+		telemetry.SetRoute(r.Context(), route)
+
 		var err error
 		var res any
 
@@ -171,9 +182,6 @@ func Get{{.Service.GoName}}HTTPHandler(s {{.PbPackage}}.{{.Service.GoName}}Serve
 			// UnmarshalRequest already writes error response
 			return
 		}
-		// UnmarshalRequest accepts only declared methods, so the route label
-		// of the request metrics stays bounded by the API.
-		telemetry.SetRoute(r.Context(), action)
 
 		if withAccessCheck != nil {
 			err = withAccessCheck(ctx, req, action)
