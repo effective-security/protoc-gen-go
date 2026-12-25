@@ -5,14 +5,14 @@ go 1.27.5
 require (
 	github.com/Masterminds/sprig/v3 v3.3.0
 	github.com/cockroachdb/errors v1.14.0
-	github.com/effective-security/metrics v0.10.165
-	github.com/effective-security/porto v1.1.466
-	github.com/effective-security/x v1.1.117
+	github.com/effective-security/metrics v0.10.166
+	github.com/effective-security/porto v1.2.469
+	github.com/effective-security/x v1.1.118
 	github.com/effective-security/xlog v1.0.72
 	github.com/olekukonko/tablewriter v1.1.5
 	github.com/stretchr/testify v1.12.1
-	google.golang.org/genproto/googleapis/api v0.0.0-20261214173527-5f09e1c32006
-	google.golang.org/grpc v1.87.0-dev
+	google.golang.org/genproto/googleapis/api v0.0.0-20261221170044-6871568f69e5
+	google.golang.org/grpc v1.88.0-dev
 	google.golang.org/protobuf v1.36.12
 	gopkg.in/yaml.v3 v3.0.1
 )
@@ -31,8 +31,8 @@ require (
 	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
 	github.com/cockroachdb/logtags v0.0.0-20241215232642-bb51bb14a506 // indirect
 	github.com/cockroachdb/redact v1.1.8 // indirect
-	github.com/effective-security/xdb v1.0.174 // indirect
-	github.com/effective-security/xpki/v2 v2.1.346 // indirect
+	github.com/effective-security/xdb v1.0.177 // indirect
+	github.com/effective-security/xpki/v2 v2.1.351 // indirect
 	github.com/fatih/color v1.19.0 // indirect
 	github.com/getsentry/sentry-go v0.50.1 // indirect
 	github.com/go-jose/go-jose/v4 v4.1.9 // indirect
@@ -51,7 +51,7 @@ require (
 	github.com/lib/pq v1.12.3 // indirect
 	github.com/mattn/go-colorable v0.1.16 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
-	github.com/mattn/go-runewidth v0.0.33 // indirect
+	github.com/mattn/go-runewidth v0.0.34 // indirect
 	github.com/microsoft/go-mssqldb v1.12.0 // indirect
 	github.com/mitchellh/copystructure v1.2.0 // indirect
 	github.com/mitchellh/reflectwalk v1.0.2 // indirect
@@ -64,7 +64,7 @@ require (
 	github.com/rs/cors v1.11.1 // indirect
 	github.com/shopspring/decimal v1.6.0 // indirect
 	github.com/spaolacci/murmur3 v1.1.0 // indirect
-	github.com/spf13/cast v1.10.0 // indirect
+	github.com/spf13/cast v1.11.0 // indirect
 	github.com/ugorji/go/codec v1.3.2 // indirect
 	github.com/zeebo/xxh3 v1.2.1 // indirect
 	go.uber.org/config v1.4.1 // indirect
@@ -74,6 +74,6 @@ require (
 	golang.org/x/net v0.65.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/text v0.45.0 // indirect
-	google.golang.org/genproto/googleapis/rpc v0.0.0-20261214173527-5f09e1c32006 // indirect
+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261221170044-6871568f69e5 // indirect
 	gopkg.in/yaml.v2 v2.4.0 // indirect
 )
